@@ -1,0 +1,28 @@
+class Solution {
+public:
+    int trap(vector<int>& h) {
+        int n = h.size();
+
+        vector<int> prefix(n), suffix(n);
+
+        int maxi = -1e9;
+        for(int i=0; i<n; i++){
+            maxi = max(maxi, h[i]);
+            prefix[i] = maxi;
+        }
+
+        maxi = -1e9;
+        for(int i=n-1; i>=0; i--){
+            maxi = max(maxi, h[i]);
+            suffix[i] = maxi;
+        }
+
+        int ans = 0;
+        for(int i=0; i<n; i++){
+            int w = min(prefix[i], suffix[i]) - h[i];
+            ans += w;
+        }
+
+        return ans;
+    }
+};
